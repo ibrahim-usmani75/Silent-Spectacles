@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ct8doese3bn0g"]
+
+[ext_resource type="Script" uid="uid://b7dkegi3lyy64" path="res://scripts/interactables/interactable.gd" id="1_u3mly"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_apsbx"]
+radius = 24.0
+
+[node name="Interactable" type="Area2D" unique_id=905312281]
+script = ExtResource("1_u3mly")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1082145027]
+shape = SubResource("CircleShape2D_apsbx")
+
+[node name="Prompt" type="Label" parent="." unique_id=706188569]
+z_index = 10
+z_as_relative = false
+offset_left = -30.0
+offset_top = -40.0
+offset_right = 10.0
+offset_bottom = -17.0
+scale = Vector2(0.25, 0.25)
+theme_override_colors/font_color = Color(1, 1, 0.07450981, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "TEST"
