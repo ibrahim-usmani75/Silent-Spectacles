@@ -25,6 +25,7 @@ func _on_body_entered(body: Node2D) -> void:
 func _pick_up() -> void:
 	collected = true
 	GameState.has_key = true
+	GameState.add_entry("Brass key", "Hidden where the memory figure stopped. It should open the locked door.")
 	player_inside = false
 	prompt.text = "Found: brass key"
 	prompt.show()

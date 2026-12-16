@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cqqk60w4d5fyi"]
+
+[ext_resource type="Script" uid="uid://0t5b3lrbfltg" path="res://scripts/ui/dialogue.gd" id="1_84wqv"]
+
+[node name="Dialogue" type="CanvasLayer" unique_id=950325476]
+script = ExtResource("1_84wqv")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1695341893]
+custom_minimum_size = Vector2(0, 120)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -164.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="Panel" unique_id=1891729150]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Sample Dialogue Text"
+autowrap_mode = 3

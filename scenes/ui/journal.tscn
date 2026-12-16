@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dhgxl2oc506lh"]
+
+[ext_resource type="Script" uid="uid://svqpucrdyuqp" path="res://scripts/ui/journal.gd" id="1_6tv0q"]
+
+[node name="Journal" type="CanvasLayer" unique_id=1321824190]
+layer = 11
+script = ExtResource("1_6tv0q")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1183807867]
+custom_minimum_size = Vector2(700, 400)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="List" type="RichTextLabel" parent="Panel" unique_id=1990134096]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true

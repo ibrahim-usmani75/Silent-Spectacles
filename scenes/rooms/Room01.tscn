@@ -536,7 +536,8 @@ position = Vector2(258, 145)
 scale = Vector2(0.5, 0.5)
 prompt_text = "Open wardrobe"
 message = "Dusty. Nothing
-inside... yet."
+inside... yet.
+Except a faint smell of old film."
 
 [node name="Environment" type="Node2D" parent="." unique_id=1962236221]
 scale = Vector2(0.5, 0.5)

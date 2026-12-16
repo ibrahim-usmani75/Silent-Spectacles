@@ -34,4 +34,4 @@ func _unhandled_input(event: InputEvent) -> void:
 	if player_inside and event.is_action_pressed("interact"):
 		interacted.emit()
 		if message != "":
-			prompt.text = message
+			Dialogue.show_lines(message.split("\n"))
