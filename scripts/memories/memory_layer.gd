@@ -2,17 +2,30 @@ extends Node2D
 
 @export var tint: ColorRect
 
+var sets: Array[MemorySet] = []
+var current: int = -1
+
 
 func _ready() -> void:
-	_set_active(false)
+	for child in get_children():
+		if child is MemorySet:
+			sets.append(child)
+	_show_set(-1)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_visibility"):
-		_set_active(not visible)
-		
+		var next := current + 1
+		if next >= sets.size():
+			next = -1
+		_show_set(next)
 
-func _set_active(active: bool) -> void:
-	visible = active
+
+func _show_set(index: int) -> void:
+	current = index
+	for i in sets.size():
+		sets[i].visible = (i == current)
 	if tint:
-		tint.visible = active
+		tint.visible = current >= 0
+		if current >= 0:
+			tint.color = Color(sets[current].memory_color, 0.2)

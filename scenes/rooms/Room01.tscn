@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bo760novofvgy" path="res://scripts/interactables/note.gd" id="5_38ytm"]
 [ext_resource type="PackedScene" uid="uid://d3kbstqv5yxh8" path="res://scenes/memories/memory_figure.tscn" id="5_b85m7"]
 [ext_resource type="Texture2D" uid="uid://d1hko5f6w4c4e" path="res://assets/things/scattered_papers.png" id="6_dular"]
+[ext_resource type="Script" uid="uid://bllydl604hegj" path="res://scripts/memories/memory_set.gd" id="11_dular"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_apsbx"]
 
@@ -530,7 +531,7 @@ shape = SubResource("RectangleShape2D_apsbx")
 position = Vector2(393, 282)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("2_gsxvq")
-figure = NodePath("../MemoryLayer/MemoryFigure")
+figure = NodePath("../MemoryLayer/EliasMemory/MemoryFigure")
 prompt_text = "Search"
 
 [node name="Interactable" parent="." unique_id=1910268989 groups=["player"] instance=ExtResource("1_d3uvd")]
@@ -572,10 +573,26 @@ scale = Vector2(0.5, 0.5)
 script = ExtResource("2_xqn6x")
 tint = NodePath("../UI/MemoryTint")
 
-[node name="MemoryFigure" parent="MemoryLayer" unique_id=805436811 instance=ExtResource("5_b85m7")]
+[node name="EliasMemory" type="Node2D" parent="MemoryLayer" unique_id=1485112932]
+script = ExtResource("11_dular")
+memory_color = Color(0.8784314, 0.627451, 0.2509804, 1)
+
+[node name="MemoryFigure" parent="MemoryLayer/EliasMemory" unique_id=805436811 instance=ExtResource("5_b85m7")]
+modulate = Color(1, 1, 1, 0.6901961)
 position = Vector2(672, 448)
 scale = Vector2(2, 2)
 path_points = Array[Vector2]([Vector2(120, 0), Vector2(120, 80)])
+
+[node name="SeraMemory" type="Node2D" parent="MemoryLayer" unique_id=1400903882]
+script = ExtResource("11_dular")
+owner_name = "Sera"
+memory_color = Color(0.2509804, 0.7529412, 0.8784314, 1)
+
+[node name="SeraFigure" parent="MemoryLayer/SeraMemory" unique_id=1638827841 instance=ExtResource("5_b85m7")]
+modulate = Color(1, 1, 1, 0.6901961)
+position = Vector2(672, 448)
+scale = Vector2(2, 2)
+path_points = Array[Vector2]([Vector2(-100, 0), Vector2(-100, -60)])
 
 [node name="Player" parent="." unique_id=564525163 instance=ExtResource("2_ba3nw")]
 position = Vector2(299, 265)
