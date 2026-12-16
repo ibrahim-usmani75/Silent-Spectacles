@@ -8,7 +8,9 @@
 [ext_resource type="Script" uid="uid://bprwc66bruc07" path="res://scripts/interactables/door.gd" id="2_khw4q"]
 [ext_resource type="Script" uid="uid://bdf4r2s6wxyji" path="res://scripts/memories/memory_layer.gd" id="2_xqn6x"]
 [ext_resource type="Texture2D" uid="uid://dt8v4a6astjko" path="res://assets/things/locker.png" id="3_ron3c"]
+[ext_resource type="Script" uid="uid://bo760novofvgy" path="res://scripts/interactables/note.gd" id="5_38ytm"]
 [ext_resource type="PackedScene" uid="uid://d3kbstqv5yxh8" path="res://scenes/memories/memory_figure.tscn" id="5_b85m7"]
+[ext_resource type="Texture2D" uid="uid://d1hko5f6w4c4e" path="res://assets/things/scattered_papers.png" id="6_dular"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_apsbx"]
 
@@ -535,9 +537,20 @@ prompt_text = "Search"
 position = Vector2(258, 145)
 scale = Vector2(0.5, 0.5)
 prompt_text = "Open wardrobe"
-message = "Dusty. Nothing
-inside... yet.
+message = "Dusty. Nothing inside... yet.
 Except a faint smell of old film."
+
+[node name="Newspaper" parent="." unique_id=1428811311 instance=ExtResource("1_d3uvd")]
+position = Vector2(428, 192)
+script = ExtResource("5_38ytm")
+note_title = "Newspaper: Projectionist Missing"
+prompt_text = "Read"
+message = "THE BELLWETHER GAZETTE: Orpheum projectionist Elias Venn has not been seen since the cinema's final screening.
+Police say experimental equipment was reported stolen the same night.
+The Orpheum has been closed ever since."
+
+[node name="Sprite2D" type="Sprite2D" parent="Newspaper" unique_id=368155805]
+texture = ExtResource("6_dular")
 
 [node name="Environment" type="Node2D" parent="." unique_id=1962236221]
 scale = Vector2(0.5, 0.5)
