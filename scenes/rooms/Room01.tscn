@@ -7,11 +7,14 @@
 [ext_resource type="Script" uid="uid://cdwxp0okw7sb8" path="res://scripts/interactables/key_spot.gd" id="2_gsxvq"]
 [ext_resource type="Script" uid="uid://bprwc66bruc07" path="res://scripts/interactables/door.gd" id="2_khw4q"]
 [ext_resource type="Script" uid="uid://bdf4r2s6wxyji" path="res://scripts/memories/memory_layer.gd" id="2_xqn6x"]
+[ext_resource type="Script" uid="uid://bbssvfkmwv8m0" path="res://scripts/interactables/room_exit.gd" id="2_yuwkl"]
 [ext_resource type="Texture2D" uid="uid://dt8v4a6astjko" path="res://assets/things/locker.png" id="3_ron3c"]
 [ext_resource type="Script" uid="uid://bo760novofvgy" path="res://scripts/interactables/note.gd" id="5_38ytm"]
 [ext_resource type="PackedScene" uid="uid://d3kbstqv5yxh8" path="res://scenes/memories/memory_figure.tscn" id="5_b85m7"]
 [ext_resource type="Texture2D" uid="uid://d1hko5f6w4c4e" path="res://assets/things/scattered_papers.png" id="6_dular"]
 [ext_resource type="Script" uid="uid://bllydl604hegj" path="res://scripts/memories/memory_set.gd" id="11_dular"]
+[ext_resource type="Script" uid="uid://bb3jmcgxvakmg" path="res://scripts/interactables/memory_clue.gd" id="12_n3vs7"]
+[ext_resource type="Texture2D" uid="uid://7mnu3s65437v" path="res://assets/things/Sealed_envelope.png" id="13_yuwkl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_apsbx"]
 
@@ -513,10 +516,17 @@ sources/2 = SubResource("TileSetAtlasSource_i4apq")
 
 [node name="Room01" type="Node2D" unique_id=149950792]
 
-[node name="Door" parent="." unique_id=905312281 instance=ExtResource("1_d3uvd")]
+[node name="ExitToProjection" parent="." unique_id=905312281 instance=ExtResource("1_d3uvd")]
+position = Vector2(186, 282)
+script = ExtResource("2_yuwkl")
+target_scene = "uid://yrc74wlaf63d"
+prompt_text = "Enter projection room"
+
+[node name="Door" parent="." unique_id=219335699 instance=ExtResource("1_d3uvd")]
 position = Vector2(236, 280)
 script = ExtResource("2_khw4q")
 locked_message = "Locked."
+door_id = "projection_door"
 
 [node name="Sprite2D" type="Sprite2D" parent="Door" unique_id=1989695830]
 scale = Vector2(0.5, 0.5)
@@ -587,6 +597,18 @@ path_points = Array[Vector2]([Vector2(120, 0), Vector2(120, 80)])
 script = ExtResource("11_dular")
 owner_name = "Sera"
 memory_color = Color(0.2509804, 0.7529412, 0.8784314, 1)
+
+[node name="SeraClue" parent="MemoryLayer/SeraMemory" unique_id=675835817 instance=ExtResource("1_d3uvd")]
+position = Vector2(444, 354)
+scale = Vector2(2, 2)
+script = ExtResource("12_n3vs7")
+clue_title = "Sera's memory: the hidden reel"
+prompt_text = "Look closer"
+message = "Sera watched Elias slip a film reel behind the wardrobe.
+He never looked back. His own memory shows none of it."
+
+[node name="Sprite2D" type="Sprite2D" parent="MemoryLayer/SeraMemory/SeraClue" unique_id=1635393045]
+texture = ExtResource("13_yuwkl")
 
 [node name="SeraFigure" parent="MemoryLayer/SeraMemory" unique_id=1638827841 instance=ExtResource("5_b85m7")]
 modulate = Color(1, 1, 1, 0.6901961)

@@ -3,10 +3,12 @@ extends Interactable
 @export var figure: MemoryFigure
 
 var collected: bool = false
-
-
+#dmdd
 func _ready() -> void:
 	super()
+	if GameState.has_key:
+		collected = true  # Already taken in an earlier visit, so stay inactive
+		return
 	set_deferred("monitoring", false)
 	figure.sequence_finished.connect(_on_memory_watched, CONNECT_ONE_SHOT)
 	interacted.connect(_pick_up)
