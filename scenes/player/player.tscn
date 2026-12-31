@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bec73o4ux6xe7" path="res://assets/CATSPRITESHEET_Orange.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://bpi4bbr56cgpy" path="res://scripts/player/player.gd" id="1_dovo2"]
+[ext_resource type="Texture2D" uid="uid://crbfp8ohde2qo" path="res://assets/art/idle_front.png" id="3_gmlin"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -19,20 +20,20 @@ region = Rect2(64, 96, 32, 32)
 atlas = ExtResource("1_3vyb7")
 region = Rect2(96, 96, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
-atlas = ExtResource("1_3vyb7")
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
+atlas = ExtResource("3_gmlin")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
-atlas = ExtResource("1_3vyb7")
+[sub_resource type="AtlasTexture" id="AtlasTexture_p47bc"]
+atlas = ExtResource("3_gmlin")
 region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
-atlas = ExtResource("1_3vyb7")
+[sub_resource type="AtlasTexture" id="AtlasTexture_75vfm"]
+atlas = ExtResource("3_gmlin")
 region = Rect2(64, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
-atlas = ExtResource("1_3vyb7")
+[sub_resource type="AtlasTexture" id="AtlasTexture_0owmy"]
+atlas = ExtResource("3_gmlin")
 region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
@@ -216,16 +217,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tuyoq")
+"texture": SubResource("AtlasTexture_lvxji")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fjrip")
+"texture": SubResource("AtlasTexture_p47bc")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_smehm")
+"texture": SubResource("AtlasTexture_75vfm")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ur7pv")
+"texture": SubResource("AtlasTexture_0owmy")
 }],
 "loop": 1,
 "name": &"idle_front",
@@ -383,7 +384,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_apsbx"]
-size = Vector2(9.5, 17.5)
+size = Vector2(9.75, 21.75)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=564525163 groups=["player"]]
 script = ExtResource("1_dovo2")
@@ -391,12 +392,11 @@ speed = 60.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=395669644]
 sprite_frames = SubResource("SpriteFrames_apsbx")
-animation = &"run_front"
+animation = &"idle_front"
 autoplay = "idle_front"
-frame_progress = 0.40292335
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1705208069]
-position = Vector2(0, 2)
+position = Vector2(0.125, -0.125)
 shape = SubResource("RectangleShape2D_apsbx")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=545059397]

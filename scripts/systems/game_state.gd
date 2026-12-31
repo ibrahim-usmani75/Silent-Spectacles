@@ -6,7 +6,6 @@ var has_key: bool = false
 var opened_doors: Array[String] = []  # IDs of doors that are already unlocked
 var journal: Array[Dictionary] = []
 var has_badge: bool = false  # Set once the Meridian badge is found
-
 func add_entry(title: String, text: String) -> void:
 	for entry in journal:
 		if entry["title"] == title:
