@@ -20,7 +20,9 @@ func update_animation(dir: Vector2) -> void:
 		else:
 			facing_direction = "front" if dir.y > 0 else "back"
 			
-		anim.play("run_" + facing_direction)
+		# no run art yet
+		# Change back to "run_" + facing_direction later
+		anim.play("idle_" + facing_direction)
 	else:
 		# Play the matching idle animation when stopped
 		anim.play("idle_" + facing_direction)

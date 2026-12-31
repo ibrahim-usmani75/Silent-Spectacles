@@ -4,12 +4,19 @@
 [ext_resource type="Script" uid="uid://bbssvfkmwv8m0" path="res://scripts/interactables/room_exit.gd" id="2_7k3kh"]
 [ext_resource type="Script" uid="uid://d0yfe8mi8s78r" path="res://scripts/interactables/badge_spot.gd" id="2_evaid"]
 [ext_resource type="Texture2D" uid="uid://dt8v4a6astjko" path="res://assets/things/locker.png" id="3_e22ji"]
+[ext_resource type="Texture2D" uid="uid://h2q5w6tp75mr" path="res://assets/cozy cottage/Pixel Art Door Pack/Door 1.png" id="5_mxp2x"]
 [ext_resource type="Texture2D" uid="uid://d0fn8swr4nebw" path="res://assets/Abandoned/Abandoned_A2.png" id="7_6sj35"]
 [ext_resource type="Texture2D" uid="uid://b3f0htdejfuk8" path="res://assets/Abandoned/Abandoned_B.png" id="8_rbd2i"]
 [ext_resource type="Script" uid="uid://bdf4r2s6wxyji" path="res://scripts/memories/memory_layer.gd" id="9_c2lta"]
 [ext_resource type="Script" uid="uid://bllydl604hegj" path="res://scripts/memories/memory_set.gd" id="10_fysla"]
 [ext_resource type="PackedScene" uid="uid://d3kbstqv5yxh8" path="res://scenes/memories/memory_figure.tscn" id="11_lln72"]
 [ext_resource type="PackedScene" uid="uid://d118nkn2qehol" path="res://scenes/player/player.tscn" id="14_bjgd4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_evaid"]
+radius = 19.104973
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apsbx"]
+size = Vector2(20, 34)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ypicm"]
 texture = ExtResource("7_6sj35")
@@ -518,7 +525,11 @@ prompt_text = "Search cabinet"
 message = "Behind a stack of film cans: a Meridian Institute badge.
 Elias had been carrying it. Why would a projectionist work for a research institute?"
 
+[node name="CollisionShape2D" parent="Cabinet" index="0" unique_id=1082145027]
+shape = SubResource("CircleShape2D_evaid")
+
 [node name="Sprite2D" type="Sprite2D" parent="Cabinet" unique_id=525658385]
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_e22ji")
 
 [node name="ReturnToProjection" parent="." unique_id=1460003407 instance=ExtResource("1_ph4sw")]
@@ -526,6 +537,13 @@ position = Vector2(185, 261)
 script = ExtResource("2_7k3kh")
 target_scene = "uid://dn1ry1s0qgp8t"
 prompt_text = "Leave"
+
+[node name="CollisionShape2D" parent="ReturnToProjection" index="0" unique_id=1082145027]
+shape = SubResource("RectangleShape2D_apsbx")
+
+[node name="Sprite2D" type="Sprite2D" parent="ReturnToProjection" unique_id=511075323]
+scale = Vector2(0.33, 0.33)
+texture = ExtResource("5_mxp2x")
 
 [node name="Environment" type="Node2D" parent="." unique_id=1962236221]
 scale = Vector2(0.5, 0.5)
@@ -575,3 +593,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.8784314, 0.627451, 0.2509804, 0.2)
+
+[editable path="Cabinet"]
+[editable path="ReturnToProjection"]
