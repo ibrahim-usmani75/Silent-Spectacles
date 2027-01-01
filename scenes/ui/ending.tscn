@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bnxp1eo36h67x"]
+
+[ext_resource type="Script" uid="uid://butykowvcpu3o" path="res://scripts/ui/ending_screen.gd" id="1_pc6nu"]
+
+[node name="EndingScreen" type="Control" unique_id=506685164]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pc6nu")
+
+[node name="Background" type="ColorRect" parent="." unique_id=887835929]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.078431375, 0.06666667, 0.05882353, 1)
+
+[node name="Center" type="VBoxContainer" parent="." unique_id=536403868]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -265.0
+offset_top = -125.5
+offset_right = 265.0
+offset_bottom = 125.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Story" type="Label" parent="Center" unique_id=1482750040]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Ari switches on the old projector. The lamp warms, and for a moment the whole cinema fills with light.
+
+Elias was never just a projectionist. The badge in Ari's hand proves it.
+
+Somewhere, the Meridian Institute is still looking for these spectacles.
+
+Some memories only show you part of the truth.
+
+TO BE CONTINUED"
+autowrap_mode = 3
+
+[node name="Summary" type="Label" parent="Center" unique_id=190703767]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "memories don't always tell the truth"
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="Center" unique_id=600432418]
+layout_mode = 2
+text = "Back to title
+"

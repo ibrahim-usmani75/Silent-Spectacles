@@ -8,7 +8,6 @@ extends Interactable
 
 var is_open: bool = false
 
-
 func _ready() -> void:
 	super()
 	interacted.connect(_on_interacted)

@@ -12,3 +12,9 @@ func add_entry(title: String, text: String) -> void:
 			return
 	journal.append({"title": title, "text": text})
 	entry_added.emit(title)
+	
+func reset() -> void:
+	has_key = false
+	has_badge = false
+	opened_doors.clear()
+	journal.clear()
