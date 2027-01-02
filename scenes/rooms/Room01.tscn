@@ -634,7 +634,7 @@ owner_name = "Sera"
 memory_color = Color(0.2509804, 0.7529412, 0.8784314, 1)
 
 [node name="SeraClue" parent="MemoryLayer/SeraMemory" unique_id=675835817 instance=ExtResource("1_d3uvd")]
-position = Vector2(444, 354)
+position = Vector2(456, 216)
 scale = Vector2(0.8, 0.8)
 script = ExtResource("12_n3vs7")
 clue_title = "Sera's memory: the hidden reel"

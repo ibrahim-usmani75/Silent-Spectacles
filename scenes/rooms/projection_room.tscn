@@ -544,7 +544,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_ph4sw")
 
 [node name="Cabinet" parent="." unique_id=1369768985 node_paths=PackedStringArray("figure") instance=ExtResource("1_ph4sw")]
-position = Vector2(189, 180)
+position = Vector2(418, 161)
 script = ExtResource("2_evaid")
 figure = NodePath("../MemoryLayer/EliasMemory/MemoryFigure")
 badge_title = "Meridian Institute badge"
@@ -558,6 +558,7 @@ shape = SubResource("CircleShape2D_evaid")
 [node name="Sprite2D" type="Sprite2D" parent="Cabinet" unique_id=525658385]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_e22ji")
+flip_h = true
 
 [node name="ReturnToProjection" parent="." unique_id=1460003407 instance=ExtResource("1_ph4sw")]
 position = Vector2(185, 261)
